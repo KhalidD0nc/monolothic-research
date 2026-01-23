@@ -21,6 +21,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
   const [description, setDescription] = useState(task.description || '');
   const [assigneeId, setAssigneeId] = useState<number | string>(task.assignee_id || '');
   const [dueDate, setDueDate] = useState(task.due_date || '');
+  const [priority, setPriority] = useState<Task['priority']>(task.priority);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -41,6 +42,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
         description,
         assignee_id: assigneeId ? Number(assigneeId) : 0,
         due_date: dueDate || '',
+        priority,
       });
       onUpdate(updated);
       onClose();
@@ -128,6 +130,19 @@ const TaskModal: React.FC<TaskModalProps> = ({
                 onChange={(e) => setDueDate(e.target.value)}
                 className="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
+            </div>
+
+            <div>
+              <label className="block text-gray-700 mb-1">Priority</label>
+              <select
+                value={priority}
+                onChange={(e) => setPriority(e.target.value as Task['priority'])}
+                className="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
             </div>
           </div>
 

@@ -65,6 +65,7 @@ class Task(models.Model):
     description = models.TextField(null=True, blank=True)
     list = models.ForeignKey(List, on_delete=models.CASCADE, related_name='tasks')
     position = models.IntegerField(default=0)
+    priority = models.CharField(max_length=10, default='medium')
     assignee = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='assigned_tasks')
     due_date = models.DateField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

@@ -23,6 +23,8 @@ from .auth import AuthBearer, create_token
 router = Router()
 auth = AuthBearer()
 
+ALLOWED_TASK_PRIORITIES = ['low', 'medium', 'high']
+
 
 # ============================================================================
 # AUTH ENDPOINTS
@@ -216,6 +218,7 @@ def get_board(request, board_id: int):
                         "title": t.title,
                         "description": t.description,
                         "position": t.position,
+                        "priority": t.priority,
                         "assignee_id": t.assignee_id,
                         "due_date": str(t.due_date) if t.due_date else None
                     }
@@ -501,6 +504,9 @@ def create_task(request, list_id: int, data: TaskIn):
     if len(data.title) > 500:
         raise HttpError(400, "Title too long")
 
+    if data.priority is not None and data.priority not in ALLOWED_TASK_PRIORITIES:
+        raise HttpError(400, "Invalid priority. Must be low, medium, or high")
+
     # ====== CALCULATE POSITION (inline) ======
     max_pos = Task.objects.filter(list_id=list_id).aggregate(max=Max('position'))['max']
     new_position = (max_pos or -1) + 1
@@ -510,7 +516,8 @@ def create_task(request, list_id: int, data: TaskIn):
         title=data.title.strip(),
         description=data.description,
         list_id=list_id,
-        position=new_position
+        position=new_position,
+        priority=data.priority or 'medium'
     )
 
     # ====== FORMAT RESPONSE (inline) ======
@@ -520,6 +527,7 @@ def create_task(request, list_id: int, data: TaskIn):
         "description": task.description,
         "position": task.position,
         "list_id": task.list_id,
+        "priority": task.priority,
         "assignee_id": task.assignee_id,
         "due_date": str(task.due_date) if task.due_date else None,
         "created_at": task.created_at
@@ -551,6 +559,7 @@ def get_task(request, task_id: int):
         "description": task.description,
         "position": task.position,
         "list_id": task.list_id,
+        "priority": task.priority,
         "assignee_id": task.assignee_id,
         "due_date": str(task.due_date) if task.due_date else None,
         "created_at": task.created_at
@@ -601,6 +610,11 @@ def update_task(request, task_id: int, data: TaskUpdateIn):
             except ValueError:
                 raise HttpError(400, "Invalid date format. Use YYYY-MM-DD")
 
+    if data.priority is not None:
+        if data.priority not in ALLOWED_TASK_PRIORITIES:
+            raise HttpError(400, "Invalid priority. Must be low, medium, or high")
+        task.priority = data.priority
+
     # ====== SAVE TASK (inline) ======
     task.save()
 
@@ -611,6 +625,7 @@ def update_task(request, task_id: int, data: TaskUpdateIn):
         "description": task.description,
         "position": task.position,
         "list_id": task.list_id,
+        "priority": task.priority,
         "assignee_id": task.assignee_id,
         "due_date": str(task.due_date) if task.due_date else None,
         "created_at": task.created_at
@@ -719,6 +734,7 @@ def move_task(request, task_id: int, data: TaskMoveIn):
         "description": task.description,
         "position": task.position,
         "list_id": task.list_id,
+        "priority": task.priority,
         "assignee_id": task.assignee_id,
         "due_date": str(task.due_date) if task.due_date else None,
         "created_at": task.created_at

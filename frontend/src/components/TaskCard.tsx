@@ -13,6 +13,11 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, index, members, onClick }) =>
   const assignee = task.assignee_id
     ? members.find((m) => m.user.id === task.assignee_id)?.user
     : null;
+  const priorityStyles: Record<Task['priority'], string> = {
+    low: 'bg-gray-100 text-gray-700',
+    medium: 'bg-yellow-100 text-yellow-800',
+    high: 'bg-red-100 text-red-700',
+  };
 
   return (
     <Draggable draggableId={`task-${task.id}`} index={index}>
@@ -26,7 +31,12 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, index, members, onClick }) =>
             snapshot.isDragging ? 'shadow-lg ring-2 ring-blue-500' : ''
           }`}
         >
-          <h4 className="font-medium text-gray-800 mb-1">{task.title}</h4>
+          <div className="flex items-center justify-between mb-1">
+            <h4 className="font-medium text-gray-800">{task.title}</h4>
+            <span className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase ${priorityStyles[task.priority]}`}>
+              {task.priority}
+            </span>
+          </div>
           {task.description && (
             <p className="text-gray-600 text-sm mb-2 line-clamp-2">
               {task.description}

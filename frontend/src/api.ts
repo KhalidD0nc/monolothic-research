@@ -95,8 +95,13 @@ export const deleteList = async (listId: number): Promise<void> => {
 };
 
 // Tasks
-export const createTask = async (listId: number, title: string, description?: string): Promise<Task> => {
-  const response = await api.post(`/lists/${listId}/tasks`, { title, description });
+export const createTask = async (
+  listId: number,
+  title: string,
+  description?: string,
+  priority?: 'low' | 'medium' | 'high'
+): Promise<Task> => {
+  const response = await api.post(`/lists/${listId}/tasks`, { title, description, priority });
   return response.data;
 };
 
@@ -107,7 +112,13 @@ export const getTask = async (taskId: number): Promise<Task> => {
 
 export const updateTask = async (
   taskId: number,
-  data: { title?: string; description?: string; assignee_id?: number; due_date?: string }
+  data: {
+    title?: string;
+    description?: string;
+    assignee_id?: number;
+    due_date?: string;
+    priority?: 'low' | 'medium' | 'high';
+  }
 ): Promise<Task> => {
   const response = await api.put(`/tasks/${taskId}`, data);
   return response.data;

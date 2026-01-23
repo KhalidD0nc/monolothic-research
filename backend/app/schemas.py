@@ -76,6 +76,7 @@ class TaskOutBrief(Schema):
     title: str
     description: Optional[str] = None
     position: int
+    priority: str
     assignee_id: Optional[int] = None
     due_date: Optional[str] = None
 
@@ -99,6 +100,7 @@ class BoardDetailOut(Schema):
 class TaskIn(Schema):
     title: str
     description: Optional[str] = None
+    priority: Optional[str] = None
 
 
 class TaskUpdateIn(Schema):
@@ -106,6 +108,7 @@ class TaskUpdateIn(Schema):
     description: Optional[str] = None
     assignee_id: Optional[int] = None
     due_date: Optional[str] = None
+    priority: Optional[str] = None
 
 
 class TaskMoveIn(Schema):
@@ -119,6 +122,7 @@ class TaskOut(Schema):
     description: Optional[str] = None
     position: int
     list_id: int
+    priority: str
     assignee_id: Optional[int] = None
     due_date: Optional[str] = None
     created_at: datetime

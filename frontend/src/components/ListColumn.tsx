@@ -27,7 +27,7 @@ const ListColumn: React.FC<ListColumnProps> = ({
     if (!newTaskTitle.trim()) return;
     setLoading(true);
     try {
-      await createTask(list.id, newTaskTitle);
+      await createTask(list.id, newTaskTitle, undefined, 'medium');
       setNewTaskTitle('');
       setIsAddingTask(false);
       onListUpdate();

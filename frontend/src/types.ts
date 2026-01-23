@@ -33,6 +33,7 @@ export interface Task {
   description: string | null;
   position: number;
   list_id?: number;
+  priority: 'low' | 'medium' | 'high';
   assignee_id: number | null;
   due_date: string | null;
 }
